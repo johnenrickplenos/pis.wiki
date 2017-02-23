@@ -44,7 +44,8 @@ Table Configuration has two parts: filter setting, column setting
 ```
 tableConfiguration = {
  filterSetting : filterSetting,
- columnSetting : columnSetting
+ columnSetting : columnSetting,
+ with_timestamp://optional, boolean, default:true, Add a timestamp column in the table
 }
 ```
 
@@ -92,7 +93,14 @@ columnSetting : [
 |type|No|Text|String|The field type of the table row data. See [Field Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types)|
 |rowspan|No|2|Int| The rowspan of a table header. If this header has a subheader, use the value 1.|
 |colspan|No|1|Int| The colspan of a table header. If the header has a subheader, use a value that correspond to the number of it subheader.|
-|value_function|No| |Function| This function is called if the column value is calculated. It accepts an object which contains the value of the whole **_row__**. The function must return the calculated value|
+|value_function|No| |Function| This function is called if the column value is calculated. It accepts an object which contains the value of the whole **_row_**. The function must return the calculated value|
+
+**_How does table header that has sub header being rendered?_**  
+Each column settings of the first list will be appended with its settings to the first row of `<thead>`. Another `<tr>` will be created in the `<thead>` for the row of sub headers. Since the default rowspan is 2, a gap(conceptually) will be created on main header in which the sub header will fill up during its loop. In colspan, the gap will stretch out if the colspan of main header is greated than 1 which can be fill up by multiple sub header.
+
+
+
+
 
 
 
