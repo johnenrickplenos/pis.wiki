@@ -16,7 +16,7 @@ commonFormConfig = {
 }
 ```
 
-### API Configuration
+## API Configuration
 API configuration accepts a value of a _string_ or an _object_.  
   
 **String** - this value should be the name of the API controller
@@ -39,7 +39,7 @@ commonFormConfig = {
     ...
 ```
 
-### Table Configuration
+## Table Configuration
 Table Configuration has two parts: filter setting, column setting
 ```
 tableConfiguration = {
@@ -48,8 +48,8 @@ tableConfiguration = {
  with_timestamp://optional, boolean, default:true, Add a timestamp column in the table
 }
 ```
-
-**Filter Setting** - contains a list of objects that will appear in table filter. This objects contains properties of the field
+###Filter Setting
+Contains a list of objects that will appear in table filter. This objects contains properties of the field
 ```
 filterSetting : [{
     name : , //name of the filter, this is also the name of the database column if db_name is not specified
@@ -62,7 +62,8 @@ filterSetting : [{
 |db_name|No|undescore(name)|String|The name associated with the actual database column name. Use "." to indicate which table. e.g. _unit.code_|
 |type|No|text|String|The type of data it contains. The field will behave base on the type. See [Field Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types)|
 
-***Column Setting*** - contains a list of configuration of the header and table rows. The list can be a 1 dimensional or 2 dimensional. 2 Dimensional is used for table where the header has a sub header
+###Column Setting
+Contains a list of configuration of the header and table rows. The list can be a 1 dimensional or 2 dimensional. 2 Dimensional is used for table where the header has a sub header
 ```
 columnSetting : [
   {
@@ -97,6 +98,60 @@ columnSetting : [
 
 **_How does table header that has sub header being rendered?_**  
 Each column settings of the first list will be appended with its settings to the first row of `<thead>`. Another `<tr>` will be created in the `<thead>` for the row of sub headers. Since the default rowspan is 2, a gap(conceptually) will be created on main header in which the sub header will fill up during its loop. In colspan, the gap will stretch out if the colspan of main header is greated than 1 which can be fill up by multiple sub header.
+
+##Form Configuration
+Form configuration has two parts: Form setting, and formInputSetting
+###Form Setting
+It contains information about the form. So far, it is only used for the title
+```javascript
+formSetting :{
+    title : "Product Detail"
+},
+```
+###Form Input Setting
+It is an object which contains the settings of each field in the form. The key of each object is the db_name. A setting doesn't need to have an option but need to have an object. e.g. _db_name = {}_
+```
+db_name = {[options]}
+```
+
+|Key|Default|Type|Description|
+|---|---|---|---|
+|label|word(db_name)|String|The label of the field|
+|placeholder|label|String|The placeholder of the field|
+|type|text|String|The type of the field. SEE LATER|
+|default_value|null or ""|Any|The default value of the field|
+|col|12|Int|The column width base on bootstrap grid system|
+|col_label|6 or 3|Int|The column width of the label base on bootstrap form group. if col is 6 the default is 6 else default is 3|
+|select_option|0|Object| **_Required_** if field type is _select_. SEE LATER|
+|value_changed| |Function| A function called after the field value has changed. It accepts the form values and component instance. Used to modify form value and settings depending on the input|
+|form_group_\<group_name\>| |Object| Create a group of form input setting. Use to group or nest fields. See LATER| 
+
+####Field Types
+By default, the types acts the same way as html input. But there are type that has its own behavior
+
+|Type|Value Type|Options|Description|
+|---|---|---|---|
+|text|String| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types |
+|number|Int/Float/Double| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types|
+|decimal|number| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types|
+|checkbox|tinyInt(1)| |A checkbox input|
+|checkbox_option|tinyInt(1)|A checkbox in which the label is on the rightside of the checkbox input|
+|select|Int| | A select input. Its options should be configured thought select_option|
+| | | options| A list of objects that will be use as option in select. The object has two properties: value and text. e.g. `[{value:1, text:Activity}]`|
+| | | option_function| A **Function** used two generate the _options_. This function is called everytime the form refreshes. It accepts to arguments: _formInputSetting_ for modifying the form input and the component instance|
+
+####Form Group
+Form group is used to group inputs. It accepts most of input setting's options such as `col`. Options are all optional except for **inputSetting**
+
+|Key|Default|Type|Description|
+|---|---|---|---|
+|col|12|Int|The column width base on bootstrap grid system|
+|border_style|None| String|Add a border to the form group. It can be `"all"`, `"x"`(top & bottom), `"y"`(left & right)|
+|group_name| | String| The group label that appears in the top border|
+|background| |String| The background color of the form group which include its container|
+|input_setting| | Object|**Required**. See LATER|
+
+
 
 
 
