@@ -39,6 +39,30 @@ commonFormConfig = {
     ...
 ```
 
+### Table Configuration
+Table Configuration has two parts: filter setting, column setting
+```
+tableConfiguration = {
+ filterSetting : filterSetting,
+ columnSetting : columnSetting
+}
+```
+
+**Filter Setting** - contains a list of objects that will appear in table filter. This objects contains properties of the field
+```
+filterSetting : [{
+    name : , //name of the filter, this is also the name of the database column if db_name is not specified
+    [options],
+}]
+```
+
+|Key|Required|Default|Type|Details|
+|---|---|---|---|---|
+|db_name|No|undescore(name)|String|The name associated with the actual database column name. Use "." to indicate which table. e.g. _unit.code_|
+|type|No|text|String|The type of data it contains. The field will behave base on the type. e.g. _if the type is decimal, the field will convert it value to a number with 2 decimal places_|
+
+
+
 
 
 
