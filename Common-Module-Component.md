@@ -118,13 +118,13 @@ db_name = {[options]}
 |---|---|---|---|
 |label|word(db_name)|String|The label of the field|
 |placeholder|label|String|The placeholder of the field|
-|type|text|String|The type of the field. SEE LATER|
+|type|text|String|The type of the field. see [Form Field Types](https://github.com/johnenrickplenos/pis/wiki/Common-Module-Component#field-types)|
 |default_value|null or ""|Any|The default value of the field|
 |col|12|Int|The column width base on bootstrap grid system|
 |col_label|6 or 3|Int|The column width of the label base on bootstrap form group. if col is 6 the default is 6 else default is 3|
-|select_option|0|Object| **_Required_** if field type is _select_. SEE LATER|
+|select_option|0|Object| **_Required_** if field type is _select_. [Form Field Types](https://github.com/johnenrickplenos/pis/wiki/Common-Module-Component#field-types)|
 |value_changed| |Function| A function called after the field value has changed. It accepts the form values and component instance. Used to modify form value and settings depending on the input|
-|form_group_\<group_name\>| |Object| Create a group of form input setting. Use to group or nest fields. See LATER| 
+|form_group_\<group_name\>| |Object| Create a group of form input setting. Use to group or nest fields. See [Form Field Types](https://github.com/johnenrickplenos/pis/wiki/Common-Module-Component#field-types)| 
 
 ####Field Types
 By default, the types acts the same way as html input. But there are type that has its own behavior
@@ -132,11 +132,11 @@ By default, the types acts the same way as html input. But there are type that h
 |Type|Value Type|Options|Description|
 |---|---|---|---|
 |text|String| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types |
-|number|Int/Float/Double| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types|
-|decimal|number| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types|
+|number|Int/Float/Double| | See [Filter Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types)|
+|decimal|number| | See [Filter Types]https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types)|
 |checkbox|tinyInt(1)| |A checkbox input|
 |checkbox_option|tinyInt(1)|A checkbox in which the label is on the rightside of the checkbox input|
-|select|Int| | A select input. Its options should be configured thought select_option|
+|select|Int| select_option| A select input. Its options should be configured thought select_option|
 | | | options| A list of objects that will be use as option in select. The object has two properties: value and text. e.g. `[{value:1, text:Activity}]`|
 | | | option_function| A **Function** used two generate the _options_. This function is called everytime the form refreshes. It accepts to arguments: _formInputSetting_ for modifying the form input and the component instance|
 
@@ -149,7 +149,7 @@ Form group is used to group inputs. It accepts most of input setting's options s
 |border_style|None| String|Add a border to the form group. It can be `"all"`, `"x"`(top & bottom), `"y"`(left & right)|
 |group_name| | String| The group label that appears in the top border|
 |background| |String| The background color of the form group which include its container|
-|input_setting| | Object|**Required**. See [Form Input Setting](#form-input-setting)|
+|input_setting| | Object|**Required**. See [Form Input Setting](https://github.com/johnenrickplenos/pis/wiki/Common-Module-Component#form-input-setting)|
 
 
 
