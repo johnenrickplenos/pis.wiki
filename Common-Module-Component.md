@@ -149,7 +149,7 @@ Form group is used to group inputs. It accepts most of input setting's options s
 |border_style|None| String|Add a border to the form group. It can be `"all"`, `"x"`(top & bottom), `"y"`(left & right)|
 |group_name| | String| The group label that appears in the top border|
 |background| |String| The background color of the form group which include its container|
-|input_setting| | Object|**Required**. See LATER|
+|input_setting| | Object|**Required**. See [Form Input Setting](#form-input-setting)|
 
 
 
