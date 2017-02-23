@@ -131,9 +131,9 @@ By default, the types acts the same way as html input. But there are type that h
 
 |Type|Value Type|Options|Description|
 |---|---|---|---|
-|text|String| | See https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types |
+|text|String| | See [Field Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types) |
 |number|Int/Float/Double| | See [Filter Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types)|
-|decimal|number| | See [Filter Types]https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types)|
+|decimal|number| | See [Filter Types](https://github.com/johnenrickplenos/pis/wiki/Field-Types#field-types)|
 |checkbox|tinyInt(1)| |A checkbox input|
 |checkbox_option|tinyInt(1)|A checkbox in which the label is on the rightside of the checkbox input|
 |select|Int| select_option| A select input. Its options should be configured thought select_option|
